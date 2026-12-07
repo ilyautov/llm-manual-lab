@@ -2,7 +2,7 @@
 
 Бесплатный учебник на русском о том, как устроены большие языковые модели и системы вокруг них, с воспроизводимой лабораторией на TypeScript.
 
-[![Тесты](https://img.shields.io/badge/тесты-27-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.11.23-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-29-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.11.23-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 **[Скачать PDF (84 страницы)](../../releases/latest)** · [Интерактивный атлас](interactive/index.html) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose)
 
@@ -32,10 +32,12 @@
 
 ## Лаборатория
 
+[Практический маршрут AI Frontier](docs/series-route.md) связывает упражнения по модели, поиску и инструментам. Начните с [проверки факта в корректном JSON](labs/order-facts/README.md).
+
 Нужен Node.js 24. Детерминированным командам не нужны сеть и внешние пакеты.
 
 ```bash
-npm test          # 24 теста: расчёты книги, attention, оценка, безопасность
+npm test          # тесты лаборатории и расчётов книги
 npm run demo      # «я люблю чай» → ID → logits → softmax → loss → градиент → новые logits
 npm run attention # Q·K → causal mask → softmax → сумма V → остаточная связь
 npm run rag       # выбор фрагмента и проверяемый источник цены
