@@ -2,7 +2,7 @@
 
 © 2026 Утов Илья.
 
-Текст книги «Теория LLM: полный мануал для AI-лаборатории», её оригинальные схемы и художественные иллюстрации распространяются на условиях [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
+Текст книги «Теория LLM и практика AI-лаборатории», её оригинальные схемы и художественные иллюстрации распространяются на условиях [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
 
 При распространении и переработке указывайте автора, ссылку на лицензию и внесённые изменения. Коммерческое использование без отдельного разрешения автора лицензия не разрешает. Полный юридический текст: https://creativecommons.org/licenses/by-nc/4.0/legalcode.
 
