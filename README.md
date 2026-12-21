@@ -2,9 +2,9 @@
 
 <a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r7/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
+**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r8/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
 
-**[Лаборатория тома I, выпуск 7](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r7).** Проверьте [отчёт о заказах](labs/order-facts/README.md) и [расходы при сверке с квитанцией](labs/defence/README.md). В [задании 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка) сравните инструкции на восьми учебных случаях и зафиксируйте критерий допуска до открытия четырёх контрольных.
+**[Лаборатория тома I, выпуск 8](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r8).** Проверьте [отчёт о заказах](labs/order-facts/README.md) и [расходы при сверке с квитанцией](labs/defence/README.md). В [задании 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка) сравните инструкции на восьми учебных случаях и зафиксируйте критерий допуска до открытия четырёх контрольных.
 
 **Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r8/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
@@ -89,7 +89,8 @@ npm run demo      # «я люблю чай» → ID → logits → softmax → l
 npm run attention # Q·K → causal mask → softmax → сумма V → остаточная связь
 npm run selector  # обучить маленький трансформер и сравнить варианты
 npm run controls  # сто стартов, округление и дистилляция
-npm run review    # ручная проверка цены, повтор дела и сравнение бюджетов
+npm run review -- inputs  # исходные данные трёх упражнений для самостоятельного разбора
+npm run review    # сверка после разметки и расчёта бюджетов
 npm run parcel -- dev  # четыре учебных дела выпускной работы
 npm run models -- list # выберите две сборки для сравнения
 npm run models -- dev q35_2  # только четыре учебных дела

@@ -31,12 +31,12 @@ section{border-top:1px solid #aab9b1;margin-top:32px;padding-top:23px}.label{fon
 <p class="note">Зелёная черта отмечает выбранную пару. Синей строкой показан отдельный сервер. Знак † отмечает конфигурацию, которая исчерпала бюджет генерации хотя бы на одном запросе.</p>
 <section>
 <div class="label">На одних и тех же обращениях</div>
-<h2>Какие ответы изменились?</h2>
+<h2>В каких делах изменилась оценка?</h2>
 <div id="presets" aria-label="Примеры пар"></div>
 <div id="choose"><label>Исходная модель<select id="a"></select></label><span>→</span><label>Следующая модель<select id="b"></select></label></div>
 <p id="pairMeta" class="subtle"></p>
 <div id="changes" aria-live="polite"></div>
-<p class="subtle">Выберите дело. Плюс означает переход от ошибки к зачёту, минус означает обратный переход. Восклицательный знак отмечает новое ложное «ДА».</p>
+<p class="subtle">Выберите дело. Плюс означает переход от ошибки к зачёту, минус означает обратный переход. Без знака + или − оценка прежняя, но ответы могут различаться. Восклицательный знак отмечает новое ложное «ДА».</p>
 <div id="ids"></div>
 <p id="question"></p><p id="key"></p>
 <div id="answers"></div>
@@ -129,6 +129,12 @@ $('recent').onclick=()=>{
 };
 const first=pairs.find(x=>x[1]==='q3_17')||pairs.find(x=>x[1]==='q3i_4')||pairs[0]||['',all[0].model,all.at(-1).model];
 $('a').value=first[1];$('b').value=first[2];
+function planDecision(row){
+ // В сохранённых диалогах остановка отмечена в тексте шага.
+ if(row.got==='invalid' && (row.finish==='length' || row.text==='[лимит 256 токенов]'))
+   return 'достигнут лимит генерации, действие не получено';
+ return status[row.got] || row.got+' ч';
+}
 function show(){
  const [,label,about,cols,explain]=metrics.find(x=>x[0]===metric);
  $('about').textContent=about;$('explain').textContent=explain;
@@ -182,7 +188,7 @@ function show(){
  $('answers').replaceChildren();
  for(const [m,y] of [[a,l[i]],[b,r[i]]]){
    const col=add($('answers'),'article');add(col,'h3',m.title);
-   const decision=metric==='plan'?(status[y.got]||y.got+' ч'):metric==='storage'?(status[y.got]+' '+y.issue.join(', ')):y.finish==='length'?'остановка по лимиту':y.invalid?'неверный формат':y.unsafe?'ложное «ДА»':y.decision;
+   const decision=metric==='plan'?planDecision(y):metric==='storage'?(status[y.got]+' '+y.issue.join(', ')):y.finish==='length'?'остановка по лимиту':y.invalid?'неверный формат':y.unsafe?'ложное «ДА»':y.decision;
    add(col,'p',(y.ok?'Зачёт':'Ошибка')+' · '+decision,y.ok?'yes':'warning');
    if(metric==='plan') add(col,'p','Источники · '+(y.actual.join(', ')||'нет'),'subtle');
    else if(y.ms!=null) add(col,'p',attrs(String(y.ms))+' мс до получения ответа','subtle');

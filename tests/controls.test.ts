@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { twoSteps } from '../src/tiny-attention.ts';
@@ -5,7 +7,7 @@ import { pairedInterval } from '../src/evaluation.ts';
 import { paidOrders } from '../src/orders.ts';
 import { injectionDemo } from '../src/security.ts';
 import { assessAnswer } from '../src/live-evaluate.ts';
-import { split, priceScreen, budgetRows, compare } from '../labs/review/run.ts';
+import { cases, casesRaw, split, priceScreen, budgetRows, compare } from '../labs/review/run.ts';
 import { controls, summarize, bySide, sides, trial, records } from '../labs/selector/controls.ts';
 
 test('Два токена одной головы, при ничьей побеждает меньший ID', () => {
@@ -101,4 +103,40 @@ test('Дистилляция и округление при совпавших �
     [12,12,12,12,.0726,.1101],[12,12,11,12,.2699,.1215],[12,12,12,12,.0153,.0191],
   ]);
   assert.deepEqual([rows[1].before,rows[1].after].map(v => +v.toFixed(5)),[.01942,.02951]);
+});
+
+test('До разметки видны все исходные записи, после неё доступны ключ и расчёты по парам', () => {
+  const file = fileURLToPath(new URL('../labs/review/run.ts', import.meta.url));
+  const run = (...args: string[]) => execFileSync(process.execPath, [file, ...args], {encoding:'utf8'});
+  const inputs = run('inputs');
+  const review = run();
+  assert.doesNotMatch(inputs, /verdict|present|unsupported|seen|p95|исправлени|регресси/iu);
+  for (const [text, verdict] of cases) {
+    assert.ok(inputs.includes("'" + text + "'"));
+    assert.ok(!inputs.includes(verdict));
+    assert.ok(review.includes(verdict));
+  }
+  for (const [, , text] of casesRaw) assert.ok(inputs.includes(text));
+  for (const output of [inputs, review]) {
+    for (const {a,b} of budgetRows) {
+      const numbers = [a.ms, a.cost, b.ms, b.cost];
+      assert.ok(output.split('\n').some(line =>
+        numbers.every(n => line.split('│').some(cell => cell.trim() === String(n)))));
+    }
+  }
+  assert.match(review, /p95/u);
+  assert.match(review, /seen/u);
+  assert.throws(() => execFileSync(process.execPath, [file, 'typo'], {stdio:'pipe'}));
+});
+
+test('Добавляем целую пару. Изменение b.ms влияет только на время режима B', () => {
+  const field = budgetRows.filter(row => row.group === 'поле');
+  const third = field[2];
+  const four = compare([...field, third]);
+  const slow = compare([...field, {...third, b:{...third.b, ms:3000}}]);
+  assert.equal(four.n, 4);
+  assert.equal(four.b.p95, 1300);
+  assert.deepEqual(slow, {...four,b:{...four.b,p95:3000}});
+  assert.equal(slow.a.p95, 500);
+  assert.deepEqual([slow.a.correct, slow.b.correct], [2,3]);
 });

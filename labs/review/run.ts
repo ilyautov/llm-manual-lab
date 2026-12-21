@@ -62,11 +62,35 @@ export function compare(rows: Pair[]) {
     fixes: rows.filter(r => !r.a.ok && r.b.ok).length,
     regressions: rows.filter(r => r.a.ok && !r.b.ok).length };
 }
+function showPairs(group: string, rows: Pair[]) {
+  console.log('Группа «' + group + '». Время до полного ответа в мс, расходы в копейках.');
+  console.table(Object.fromEntries(rows.map(({a,b}, i) => ['пара ' + (i + 1), {
+    'a.ok': a.ok, 'a.ms': a.ms, 'a.cost': a.cost,
+    'b.ok': b.ok, 'b.ms': b.ms, 'b.cost': b.cost,
+  }])));
+}
+
 if (import.meta.main) {
-  console.table(await priceScreen());
-  console.table(casesRaw);
-  console.log('По строкам', split(['d','e','f','g']));
-  console.log('По делам', split(['a','d','e','g']));
-  for (const group of new Set(budgetRows.map(r => r.group)))
-    console.log(group, compare(budgetRows.filter(r => r.group === group)));
+  const args = process.argv.slice(2);
+  if (args.length > 1 || (args.length === 1 && args[0] !== 'inputs'))
+    throw Error('npm run review или npm run review -- inputs');
+  const inputsOnly = args[0] === 'inputs';
+
+  console.log('1. Цена при отсутствии источника');
+  if (inputsOnly) console.table(cases.map(([text]) => ({text})));
+  else console.table(await priceScreen());
+
+  console.log('2. Пересечение по делу клиента');
+  console.table(casesRaw.map(([id, дело, текст, метка1, метка2]) => ({id, дело, текст, метка1, метка2})));
+  if (!inputsOnly) {
+    console.log('По строкам', split(['d','e','f','g']));
+    console.log('По делам', split(['a','d','e','g']));
+  }
+
+  console.log('3. Цена дополнительной попытки');
+  for (const group of new Set(budgetRows.map(r => r.group))) {
+    const rows = budgetRows.filter(r => r.group === group);
+    showPairs(group, rows);
+    if (!inputsOnly) console.log(group, compare(rows));
+  }
 }

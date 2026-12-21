@@ -105,3 +105,47 @@ test('Подписи атласа учитывают округление, чи�
     }
   }
 });
+
+test('Сравнение моделей различает остановку по лимиту и недопустимое действие', () => {
+  const html = readFileSync(new URL('../interactive/models.html', import.meta.url), 'utf8');
+  const script = html.match(/<script>([\s\S]*?)<\/script>/u);
+  assert.ok(script);
+  class Element {
+    children: Element[] = [];
+    textContent = '';
+    style = {};
+    classList = {add() {}};
+    dataset = {mode:''};
+    value = '';
+    onclick!: () => void;
+    onchange!: () => void;
+    setAttribute() {}
+    focus() {}
+    append(child: Element) { this.children.push(child); }
+    replaceChildren() { this.children = []; }
+  }
+  const elements = new Map<string, Element>();
+  function get(id: string) {
+    if (!elements.has(id)) elements.set(id, new Element());
+    return elements.get(id)!;
+  }
+  runInNewContext(script[1], {document:{getElementById:get, createElement:() => new Element()}});
+  const answer = (i: number) => get('answers').children[i].children[1].textContent;
+  const t02 = get('ids').children.find(btn => btn.textContent === 't02');
+  assert.ok(t02);
+  t02.onclick();
+  assert.deepEqual([answer(0),answer(1)], ['Ошибка · ложное «ДА»','Ошибка · ?']);
+  get('tabs').children.find(btn => btn.dataset.mode === 'plan')!.onclick();
+  get('a').value = 'q3_4';
+  get('a').onchange();
+  for (const btn of [...get('ids').children]) {
+    btn.onclick();
+    assert.equal(answer(0),'Ошибка · достигнут лимит генерации, действие не получено');
+  }
+  get('a').value = 'q2_05';
+  get('a').onchange();
+  const statuses = get('ids').children.map(btn => { btn.onclick(); return answer(0); });
+  assert.ok(statuses.includes('Ошибка · действие недопустимо'));
+  assert.match(html, /В каких делах изменилась оценка\?/u);
+  assert.match(html, /Без знака \+ или − оценка прежняя/u);
+});
