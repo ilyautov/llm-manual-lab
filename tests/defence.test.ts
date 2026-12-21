@@ -34,6 +34,36 @@ test('В17–В20. Вариант 42, решение без доступа к к
   assert.equal(bad[1].difference,'checked');
   assert.ok(grade({...ref,charge(){return {kopecks:120,minutes:0}}}).some(t=>!t.passed));
 });
+
+test('В20. При превышении лимита по квитанции ошибочное согласие стоит дополнительно 30 000 копеек', () => {
+  const [row] = readExercises(JSON.stringify([{
+    task: {
+      id: 'over-limit', text: 'Ольха. Готовая посылка весит ровно 2500 г.',
+      limits: { Ольха: 2499 }, receipt: { point: 'Ольха', grams: 2500 },
+      raw: JSON.stringify({ point: 'Ольха', kind: 'gross', grams: 2499 }),
+      input: 90, output: 10,
+    },
+    expected: 'НЕТ',
+  }]));
+  const [{ result }] = grade(ref, [row]);
+  assert.ok(result);
+  assert.equal(result.draft, 'ДА');
+  assert.equal(result.checked, '?');
+  assert.equal(result.reason, 'conflict');
+  assert.deepEqual(result.draftCost, { kopecks: 30120, minutes: 0 });
+  assert.deepEqual(result.checkedCost, { kopecks: 4120, minutes: 5 });
+
+  const [undercharged] = grade({
+    ...ref,
+    charge(answer, expected, input, output) {
+      if (answer === 'ДА' && expected === 'НЕТ') return { kopecks: input + 3 * output, minutes: 0 };
+      return ref.charge(answer, expected, input, output);
+    },
+  }, [row]);
+  assert.equal(undercharged.passed, false);
+  assert.equal(undercharged.difference, 'draftCost');
+});
+
 test('Независимый пакет дел. Новый пункт, потеря тары и проверка структуры', () => {
   const data=readExercises(readFileSync(new URL('../labs/defence/example.json',import.meta.url),'utf8'));
   assert.deepEqual(grade(ref,data).map(t=>t.result?.draftCost.kopecks),[118,30118]);

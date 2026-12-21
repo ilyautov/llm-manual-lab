@@ -114,6 +114,8 @@ test('Бланк без ответов и сверка по ID независи�
     return {...r,point,kind,grams,decision,quote:r.text};
   }).reverse();
   assert.equal(mark(filled).matched,16);
+  const changed = filled.map(row => row.id === 't01' ? { ...row, text: row.text + ' ' } : row);
+  assert.throws(() => mark(changed), /Изменён текст.*t01/);
   assert.equal(mark(filled).rows[0].reviewQuote, filled[0].text);
   filled[0].quote = filled[0].text[0];
   assert.equal(mark(filled).matched,15);

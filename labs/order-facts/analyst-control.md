@@ -60,6 +60,27 @@
       "status": "paid",
       "count": 0
     }
+  },
+  {
+    "case": 4,
+    "events": [
+      "model_proposal: paid_orders(date=2025-03-01, status=paid)",
+      "runtime_allowed: orders:read",
+      "db_query: date=2025-03-01, status=paid",
+      "db_result: count=42"
+    ],
+    "source": {
+      "date": "2025-03-01",
+      "status": "paid",
+      "count": 42
+    },
+    "draft": "{\"date\":\"2025-03-01\",\"status\":\"paid\",\"count\":42}",
+    "shapeValid": true,
+    "published": {
+      "date": "2025-03-01",
+      "status": "paid",
+      "count": 42
+    }
   }
 ]
 ```

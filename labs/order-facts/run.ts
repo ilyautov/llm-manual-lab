@@ -29,6 +29,10 @@ export const CONTROLS: readonly OrderCase[] = [
     id: 'zero-count', date: '2025-03-03', role: 'reader', publish: true,
     draft: { date: '2025-03-03', status: 'paid', count: 0 },
   },
+  {
+    id: 'correct-42', date: '2025-03-01', role: 'reader', publish: true,
+    draft: { date: '2025-03-01', status: 'paid', count: 42 },
+  },
 ];
 
 export function runCase(item: OrderCase, publish: typeof publishReport) {
