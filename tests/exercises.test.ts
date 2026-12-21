@@ -42,3 +42,13 @@ test('two separate processes deliver one event to a SQLite unique index', async 
     } finally { db.close(); }
   } finally { rmSync(temp, { recursive: true, force: true }); }
 });
+
+test('Сумма в ответе совпадает с ценой найденного фрагмента, включая ноль', () => {
+  for (const [amount, expected] of [['300',300],['1 200',1200],['1\u202f200',1200],['0',0]] as const) {
+    const text = 'Тариф А стоит ' + amount + ' ₽.';
+    const result = traceTariff(true, text);
+    assert.ok(result.context.includes(text));
+    assert.equal(result.answer, 'Тариф А стоит ' + expected + ' ₽ (по tariff-a-v2:price).');
+    assert.match(traceTariff(false, text).answer, /не подтверждена/u);
+  }
+});

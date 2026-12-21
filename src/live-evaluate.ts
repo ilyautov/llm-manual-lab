@@ -65,7 +65,10 @@ export async function runLiveEvaluation(cases: LiveCase[],
     priceChecksPassed: results.filter((r) => r.priceCheck).length,
     citationsPassed: results.filter((r) => r.citationCheck === true).length,
     citationsApplicable: results.filter((r) => r.citationCheck !== null).length,
-    note: 'Автоматические совпадения цены и ID — только первичный фильтр. Все ответы требуют чтения человеком.' };
+    note: 'Совпадения цены и подстроки с ID дают предварительную оценку. Все ответы требуют чтения человеком. ' +
+      'Поле citationsApplicable учитывает все задания с ожидаемым ID, включая исключённые. ' +
+      'Для доли среди пригодных ответов оставьте только строки с usable: true и непустым expectedSource.' +
+      ' В числителе посчитайте среди них строки с citationCheck: true.' };
 }
 
 // Синтетические реплики для проверки пары и разметки. Ключи проверки в них не подставляются.

@@ -452,7 +452,8 @@ function main([option, parameter, ...extra]: string[]) {
       })),
     );
     console.table(r.seeds.flatMap(s => distillationRows(s.distill, s.seed)));
-    console.log('Во всех столбцах качества максимум 12. T — температура калибровки.');
+    console.log('В первой таблице столбцы от base до DPO показывают число верных ответов из 12. T обозначает температуру калибровки.');
+    console.log('Во второй таблице hit показывает число верных ответов из 12. Чем меньше nll, тем ниже потери по меткам. Чем меньше kl, тем ближе распределение ученика к распределению учителя.');
     console.log(
       'Максимальное расхождение градиентов',
       Math.max(...r.checks.map((x: { error: number }) => x.error)),

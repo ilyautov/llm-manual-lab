@@ -2,9 +2,9 @@
 
 <a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Book in Russian (PDF, 226 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r8/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
+**[Book in Russian (PDF, 226 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.22-r9/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
 
-[Lab release 8 for volume I](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r8) accompanies edition 8. Check both [order counts](labs/order-facts/README.md) and [receipt verification costs](labs/defence/README.md). Compare both instructions on eight training cases and record the acceptance rule before opening the four controls. See [exercise 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка).
+[Lab release 9 for volume I](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.22-r9) accompanies edition 8. Check both [order counts](labs/order-facts/README.md) and [receipt verification costs](labs/defence/README.md). Compare both instructions on eight training cases and record the acceptance rule before opening the four controls. See [exercise 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка).
 
 The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r8/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
 

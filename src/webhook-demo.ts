@@ -31,7 +31,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const db = openWebhookDb(path);
     try {
       console.log(JSON.stringify({ workerResults: results, rowsForEvent: countDeliveries(db, 'evt-42'),
-        caveat: 'The unique row proves this database property only; external side effects need separate tests.' }, null, 2));
+        caveat: 'В таблице одна строка для этого события. Сколько раз отправили письмо или провели платёж, проверяйте отдельно.' }, null, 2));
     } finally { db.close(); }
   } finally { rmSync(temp, { recursive: true, force: true }); }
 }

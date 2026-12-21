@@ -1,5 +1,7 @@
 /** Deterministic teaching simulator for the retrieval/context boundary. No LLM is called. */
 import { pathToFileURL } from 'node:url';
+import { firstPrice } from './price.ts';
+
 export interface Fragment { id: string; version: string; text: string }
 export interface RagTrace {
   question: string;
@@ -15,18 +17,19 @@ const TARIFF_V2: Fragment = {
   text: 'Тариф А стоит 300 ₽ с 1 марта 2025 года.',
 };
 
-export function traceTariff(indexContainsV2: boolean): RagTrace {
+export function traceTariff(indexContainsV2: boolean, text = TARIFF_V2.text): RagTrace {
   const question = 'Сколько стоит тариф А?';
-  const fragments = indexContainsV2 ? [TARIFF_V2] : [];
+  const fragments = indexContainsV2 ? [{ ...TARIFF_V2, text }] : [];
   const retrieved = fragments.filter((f) => f.text.toLowerCase().includes('тариф а'));
   const context = retrieved.map((f) => `[${f.id}] ${f.text}`).join('\n');
-  const price = context.match(/(\d+)\s*₽/u)?.[1];
+  // В учебном фрагменте одна цена. Выбор между разными тарифами здесь не проверяется.
+  const price = firstPrice(context);
   return {
     question,
     indexVersion: indexContainsV2 ? 'v2' : 'empty',
     retrievedIds: retrieved.map((f) => f.id),
     context,
-    answer: price ? `Тариф А стоит ${price} ₽ (по ${retrieved[0].id}).` :
+    answer: price !== null ? `Тариф А стоит ${price} ₽ (по ${retrieved[0].id}).` :
       'Цена не подтверждена: подходящий фрагмент не найден.',
   };
 }
