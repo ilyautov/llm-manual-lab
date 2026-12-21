@@ -1,20 +1,20 @@
 # Теория LLM и практика AI-лаборатории
 
-<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
+<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Скачать книгу (PDF, 225 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
 
-**[Три лаборатории, выпуск 3](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r3).** В задании В18 сравните два тарифа за сверку. В [шаблоне оценки ответа](templates/free-answer-rubric.md) уточнены критерии со с. 60 книги v1.4. По ним можно отличить неполный ответ от ошибочного и оценить соблюдение формата и защиту данных. Уточнения Ф28.1, М7.11 и Ф28.3 из [предыдущего выпуска](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) сохранены.
+**[Три лаборатории, выпуск 4](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r4).** В задании В18 сравните два тарифа за сверку. В [шаблоне оценки ответа](templates/free-answer-rubric.md) уточнены критерии со с. 60 книги v1.4. По ним можно отличить неполный ответ от ошибочного и оценить соблюдение формата и защиту данных. Уточнения Ф28.1, М7.11 и Ф28.3 из [второго выпуска](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) сохранены.
 
-**Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
+**Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
 **Лаборатория к главам.** Распакуйте `01-LLM.zip` целиком и откройте `START.html` в этой папке. Там же лежат задания для самостоятельной защиты.
 
-**Серия «LLM на практике» · Книга 1 · Кадры Горо · 2026.12.14 · 225 страниц с обложкой**
+**Серия «LLM на практике» · Книга 1 · Кадры Горо · 2026.12.21 · 226 страниц с обложкой**
 
 Сеть дала 12 верных ответов из 12. Почему потери на проверке за следующие четыре шага уменьшились почти в десять раз? На с. 107 вы увидите, что изменилось в прогнозах. На с. 145 придумаете правило, которое получит тот же балл и провалится на других вопросах.
 
-[![Тесты](https://img.shields.io/badge/тесты-107-2ea44f?style=flat-square)](https://github.com/ilyautov/llm-manual-lab/actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.14-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-107-2ea44f?style=flat-square)](https://github.com/ilyautov/llm-manual-lab/actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.21-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 ## Как пользоваться книгой
 
@@ -50,7 +50,7 @@
 
 [Интерактивный атлас](interactive/index.html) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](https://github.com/ilyautov/llm-manual-lab/issues/new/choose)
 
-Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Кадры Горо · 2026.12.14
+Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Кадры Горо · 2026.12.21
 
 ---
 

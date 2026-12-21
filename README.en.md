@@ -1,12 +1,12 @@
 # LLM Theory and AI Lab Practice (in Russian)
 
-<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
+<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Book in Russian (PDF, 225 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Book in Russian (PDF, 226 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
 
-The [third lab release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r3) covers all three volumes. Compare two verification fees in В18 and use the [updated scoring rubric](templates/free-answer-rubric.md) for the exercise on page 60 of v1.4. The [previous release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) includes the earlier clarifications for Ф28.1, М7.11 and Ф28.3.
+The [fourth lab release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r4) covers all three volumes. Compare two verification fees in В18 and use the [updated scoring rubric](templates/free-answer-rubric.md) for the exercise on page 60 of v1.4. The [second release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) includes the earlier clarifications for Ф28.1, М7.11 and Ф28.3.
 
-The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
+The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
 
 For the chapter labs and assessment, extract `01-LLM.zip` and open the `START.html` inside that folder.
 
@@ -15,7 +15,7 @@ A Russian-language textbook on how large language models work and what surrounds
 - [Interactive atlas](interactive/index.html) · [Changelog](CHANGELOG.md) · [Report an error](https://github.com/ilyautov/llm-manual-lab/issues/new/choose)
 - The book itself is Russian-only for now; this file explains the repository for international visitors.
 
-## Volume I · Goro edition · 2026.12.14
+## Volume I · Goro edition · 2026.12.21
 
 For ordinary reading open the PDF and full lab together. For independent assessment open [START.md](START.md) in llm-start.zip, save dated predictions, and then open [CODE.md](CODE.md) in llm-code.zip. Engineers save three student.ts files and their own tests. Managers complete the printed sheets 01-Manager.pdf and 02-Manager.pdf without code. Only then open the book and full lab. Copy only the three student.ts files to their corresponding paths for the engineering assessment. Save the first discrepancy and defend your decision on a new case.
 

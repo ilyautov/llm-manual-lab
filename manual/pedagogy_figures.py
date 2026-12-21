@@ -383,7 +383,7 @@ class LoraBars(Flowable):
         c=self.canv
         c.setFillColor(PAPER);c.roundRect(0,0,self.width,self.height,6,fill=1,stroke=0)
         c.setFillColor(INK);c.setFont('NotoBold',9)
-        c.drawString(14,self.height-23,'ДОБАВКА РАСТЁТ С РАНГОМ r; БАЗА W ЗАМОРОЖЕНА')
+        c.drawString(14,self.height-23,'С РАНГОМ r РАСТЁТ ЧИСЛО ОБУЧАЕМЫХ ПАРАМЕТРОВ. БАЗА W ЗАМОРОЖЕНА')
         c.setFont('Noto',7.7);c.setFillColor(MID)
         c.drawString(14,self.height-39,'Одна матрица W: 1000 × 1000 = 1 000 000 коэффициентов')
         for i,r in enumerate((4,8,16,32)):
