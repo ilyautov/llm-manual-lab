@@ -1,12 +1,12 @@
 # LLM Theory and AI Lab Practice (in Russian)
 
-<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
+<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Book in Russian (PDF, 226 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
+**[Book in Russian (PDF, 226 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r5/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
 
-The [fourth lab release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r4) covers all three volumes. Compare two verification fees in В18 and use the [updated scoring rubric](templates/free-answer-rubric.md) for the exercise on page 60 of v1.4. The [second release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) includes the earlier clarifications for Ф28.1, М7.11 and Ф28.3.
+[Lab release 5 for volume I](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r5) accompanies edition 8. Compare both instructions on eight training cases and record the acceptance rule before opening the four controls. See [exercise 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка).
 
-The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
+The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r8/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
 
 For the chapter labs and assessment, extract `01-LLM.zip` and open the `START.html` inside that folder.
 

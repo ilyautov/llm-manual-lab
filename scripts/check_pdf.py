@@ -58,15 +58,16 @@ with pdfplumber.open(PDF) as document:
     assert flat(3).index('llm-start.zip') < flat(3).index('llm-code.zip') < flat(3).index('CODE.md')
     assert 'Руководитель · на бумаге' in flat(3)
     assert 'Содержание. Опыты и защита' in flat(5)
-    assert 'Том III, вопрос q10' in flat(46)
+    assert 'Изменим выдачу для q10 из тома III' in flat(46)
     assert 'Модель дала те же двенадцать ответов' in flat(112)
     assert 'Если в системе есть router, он выбирает исполнителя.' in flat(52)
     assert 'фиксировать трассу:' in flat(57)
     assert 'trace_id' in flat(61)
-    assert 'Двунаправленные представления' in all_text
+    assert 'BERT при предобучении предсказывает скрытые токены' in ' '.join(all_text.split())
     assert 'Двухсторонние представления' not in all_text
     assert 'KV cache хранит ключи K и значения V' in flat(41)
-    assert 'Запустить Ollama; затем ollama pull' in flat(63)
+    assert 'Запустите Ollama. Загрузите веса командой' in flat(63)
+    assert 'ollama pull qwen2.5:3b' in flat(63)
     assert 'одно черновое продолжение длиной K' in flat(66)
     assert 'трансграничная передача' in flat(68)
     assert 'база заморожена, обучаются параметры адаптера' in flat(
@@ -181,7 +182,7 @@ with pdfplumber.open(PDF) as document:
     for offset, text in {
         0: 'npm run selector', 27: '0,61421790', 33: '15,290',
         46: 'два нарушения', 47: 'все четыре предпочтения соблюдены',
-        58: '40/72', 61: '0,98325', 66: 'npm run sequence', 67: '0,13052795', 68: '12/12', 69: 'distill 64', 70: 'ab tune',
+        58: 'В 40 конечный код совпал с целью исходной задачи', 61: '0,98325', 66: 'npm run sequence', 67: '0,13052795', 68: '12/12', 69: 'distill 64', 70: 'ab tune',
     }.items():
         assert text in flat(lab_page + offset), text
 
@@ -219,7 +220,7 @@ with pdfplumber.open(PDF) as document:
         'RLVR': 'На схеме ниже RLVR означает',
         'Recall@k': 'Нашёл ли поиск нужный фрагмент',
         'Reranking': 'Нашёл ли поиск нужный фрагмент',
-        'Reward model': 'В InstructGPT после демонстраций',
+        'Reward model': 'Для InstructGPT после SFT',
         'RoPE': 'поворачивает компоненты query',
         'Router': 'Router вычисляет',
         'Scaling laws': 'Scaling laws описывают',

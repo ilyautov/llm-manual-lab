@@ -5,7 +5,7 @@
 | `pᵢ = exp(zᵢ) / Σⱼ exp(zⱼ)` | `softmax(logits)` | Положительный вес одного токена делится на сумму весов всех токенов |
 | `L = −ln p(цель)` | `crossEntropy(probabilities, targetId)` | Чем ниже вероятность нужного токена, тем выше штраф |
 | `∂L/∂zᵢ = pᵢ − 1[i=цель]` | `gradient` в `trainSentence()` | Для правильного токена вычитается единица; для остальных остаётся их вероятность |
-| `z' = z − η∇L` | `logitsAfter` | Один шаг меняет только выбранную строку параметров |
+| `z' = z − η∇L` | `logitsAfter` | `trainSentence()` возвращает обновлённую строку для предпоследнего токена. Каждый вызов начинает с копии строки `INITIAL_LOGITS` |
 | `x=z(я)−z(чай)`, `y=z(люблю)−z(чай)` | разности в `logitsBefore` и `logitsAfter` | Координаты 3D-поверхности и карты сверху; общий сдвиг logits исключён |
 | `L(x,y)=ln(1+exp(x)+exp(y))` | `lossOnSurface(x,y)` и `crossEntropy(softmax(logits), 2)` | Высота той же поверхности для цели «чай» |
 | `softmax(mask(QKᵀ/√dₖ))V` | `attentionRow()` в `src/tiny-attention.ts` | Одна вычисляемая голова causal attention с фиксированными Q, K и V |

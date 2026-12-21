@@ -51,8 +51,14 @@ test('no model tool call is not misreported as database execution', async () => 
 
 test('tariff check distinguishes model output from retrieved document', async () => {
   const chat: ChatTransport = async () => ({ message: { content: 'Тариф А стоит 300 ₽.' } });
-  assert.equal((await tariffWithRealModel(chat, 'test', true)).priceMatchesSource, true);
-  assert.equal((await tariffWithRealModel(chat, 'test', false)).unsupportedPrice, true);
+  const found = await tariffWithRealModel(chat, 'test', true);
+  assert.equal(found.priceMatchesSource, true);
+  assert.deepEqual(found.retrievedIds, ['tariff-a-v2:price']);
+  assert.match(found.context, /^\[tariff-a-v2:price\] .*300/u);
+  const empty = await tariffWithRealModel(chat, 'test', false);
+  assert.equal(empty.unsupportedPrice, true);
+  assert.deepEqual(empty.retrievedIds, []);
+  assert.equal(empty.context, '');
   const conflicting: ChatTransport = async () => ({ message: { content: '300 ₽ или 900 ₽' } });
   assert.equal((await tariffWithRealModel(conflicting, 'test', true)).priceMatchesSource, false);
 });

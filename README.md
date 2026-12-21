@@ -1,12 +1,12 @@
 # Теория LLM и практика AI-лаборатории
 
-<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
+<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.5/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
+**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r5/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
 
-**[Три лаборатории, выпуск 4](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r4).** В задании В18 сравните два тарифа за сверку. В [шаблоне оценки ответа](templates/free-answer-rubric.md) уточнены критерии со с. 60 книги v1.4. По ним можно отличить неполный ответ от ошибочного и оценить соблюдение формата и защиту данных. Уточнения Ф28.1, М7.11 и Ф28.3 из [второго выпуска](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) сохранены.
+**[Лаборатория тома I, выпуск 5](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r5).** В восьмой редакции сначала сравните инструкции на восьми учебных случаях. До открытия четырёх контрольных запишите критерий допуска. Порядок работы приведён в [задании 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка).
 
-**Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
+**Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r8/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
 **Лаборатория к главам.** Распакуйте `01-LLM.zip` целиком и откройте `START.html` в этой папке. Там же лежат задания для самостоятельной защиты.
 
@@ -110,7 +110,7 @@ npm run injection # вредоносная инструкция в докуме�
 ollama pull qwen2.5:3b
 # задайте серверу OLLAMA_NO_CLOUD=1 и перезапустите его
 npm run live
-npm run live:evaluate
+npm run live:evaluate -- ab tune
 ```
 
 Подробности в [docs/live-lab.md](docs/live-lab.md). Задания лежат в [docs/exercises.md](docs/exercises.md), ответы в [docs/answers.md](docs/answers.md). Опыт с настоящим токенизатором `cl100k_base` описан в [docs/tokenization-lab.md](docs/tokenization-lab.md), для него нужны Python 3 и `tiktoken`.

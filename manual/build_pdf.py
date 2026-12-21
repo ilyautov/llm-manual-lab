@@ -831,6 +831,11 @@ def source_table(docx_table):
     for row in docx_table.rows:
         rows.append([normalize_terms(cell.text.strip().replace('\n', ' / '))
                      for cell in row.cells])
+    corrections = {
+        'Наблюдаемое поведение': 'Код, тесты и жалоба на дубль',
+        'Стабильно плохо решает узкий навык': 'Стабильно ошибается в задачах одного типа',
+    }
+    rows = [[corrections.get(cell, cell) for cell in row] for row in rows]
     n = len(rows[0])
     glossary = len(rows) > 20 and n == 2
     if glossary:
@@ -929,7 +934,7 @@ FORMULA_GUIDES = {
         'Память: грубая оценка только весов',
         'Число параметров умножают на битность хранения и делят на восемь, чтобы перейти от битов к байтам.',
         'N — число параметров; bits per parameter — бит на одно число; деление на 8 переводит биты в байты.',
-        '7 млрд × 4 бита / 8 = 3,5 млрд байт, около 3,5 GB. При 16 битах — около 14 GB. KV cache и буферы сюда не входят.',
+        'В десятичной системе 7 млрд × 4 бита / 8 = 3,5 GB. При 16 битах получим 14 GB. Это объём одних только весов.',
     ),
 }
 
@@ -1076,7 +1081,7 @@ DIAGRAMS = {
 
 ILLUSTRATIONS = {
     89: ('training_editorial.jpg',
-         'Обучение на множестве примеров меняет веса; готовая модель обрабатывает новый запрос без такой настройки.', 390),
+         'При обучении модель ошиблась в следующем слове. Откуда возьмут продолжение для следующего шага?', 390),
     155: ('library-diptych.png',
           'Проследите путь карточки с меткой в углу. Найденный текст попадает в контекст запроса. Веса модели при этом сохраняются.'),
     182: ('agent_editorial.jpg',
@@ -1089,7 +1094,7 @@ def image_plate(filename, caption, width=420):
     img.hAlign = 'CENTER'
     return KeepTogether([
         Spacer(1, 7), img,
-        Paragraph('Метафора    /    '
+        Paragraph(('Самопроверка    /    ' if filename == 'training_editorial.jpg' else 'Метафора    /    ')
                   + esc(caption), CAPTION),
     ])
 
@@ -1356,8 +1361,7 @@ def build_story():
             story.append(Paragraph('Бланк контрольной трассы', style('trace-form-title',
                 fontName='NotoBold', fontSize=11.3, leading=15,
                 spaceBefore=9, spaceAfter=7)))
-            story.append(para('Для любого задания заполните все четыре поля. '
-                'Пустой источник означает, что итоговое утверждение пока не подтверждено.', SMALL))
+            story.append(para('Заполните четыре поля. Если «Ожидаемый источник» пуст, укажите, чем проверить вывод. Пустая выборка при успешном чтении может подтверждать ноль.', SMALL))
             form_rows = [[Paragraph(esc(label), TABLEBODY),
                           Paragraph('________________________________________________________________', TABLEBODY)]
                          for label in ('Ожидаемый источник', 'Фактическая трасса',

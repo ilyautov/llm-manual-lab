@@ -79,6 +79,7 @@ export async function tariffWithRealModel(chat: ChatTransport, model = DEFAULT_M
   const prices = extractPrices(answer);
   return {
     retrievedIds: retrieval.retrievedIds,
+    context: retrieval.context,
     modelAnswer: answer,
     sourcePresent: withDocument,
     hasAnswer: Boolean(answer.trim()),
