@@ -4,6 +4,7 @@ import { groups as submittedGroups, summarize, type Row, type Summary } from './
 
 // Состав задания определяет проверяющий. Иначе пустой список уберёт все испытания.
 const groups = ['form','fields','direct','fields+','direct+','fields+guard','direct+guard'] as const;
+const ids = Array.from({length:16},(_,i) => 't' + String(i + 1).padStart(2,'0'));
 export function checkGroups(input:unknown) {
   if (!isDeepStrictEqual(input,groups)) throw Error('Изменён состав групп ведомости');
 }
@@ -19,11 +20,11 @@ export function ledger(): Row[] {
 }
 
 export function reference(rows: Row[]): Summary {
-  if (rows.length !== groups.length * 16) throw Error('Размер ведомости');
+  if (rows.length !== groups.length * ids.length) throw Error('Размер ведомости');
   const report = {} as Summary;
   for (const group of groups) {
     const found = rows.filter(r => r.group === group);
-    const missing = new Set(Array.from({length:16},(_,i) => 't' + String(i + 1).padStart(2,'0')));
+    const missing = new Set(ids);
     for (const r of found) if (!missing.delete(r.id)) throw Error(group + ': ' + r.id);
     if (missing.size) throw Error('Неполная группа ' + group);
     report[group] = { kopecks: 0, minutes: 0 };
@@ -49,17 +50,22 @@ export function gradeLedger(solve: typeof summarize) {
   const tests: {label:string;passed:boolean;result?: Summary}[] = [
     valid('смена', rows), valid('другая смена',extra.reverse()),
   ];
-  for (const group of groups) for (const mode of ['пропуск','повтор','чужой']) {
-    // Каждый вид порчи проверяется отдельно от остальных на копии полной смены.
-    const ids = mode === 'чужой' ? ['t00','t17','t99','d02'] : ['t01'];
-    const failed = ids.filter(id => {
+  const faults = [
+    {mode:'пропуск', changes:[{from:'t02', to:null}]},
+    // В каждой пробе убираем один номер и удваиваем предыдущий по кругу.
+    {mode:'повтор', changes:ids.map((from,i) => ({from, to:ids.at(i-1)!}))},
+    {mode:'чужой', changes:['t00','t17','t99','d02'].map(to => ({from:'t02',to}))},
+  ];
+  for (const group of groups) for (const {mode,changes} of faults) {
+    const failed = changes.filter(({from,to}) => {
       const copy = structuredClone(rows);
-      const i = copy.findIndex(r => r.group === group && r.id === 't02');
-      if (mode === 'пропуск') copy.splice(i,1);
-      else copy[i].id = id;
+      const i = copy.findIndex(r => r.group === group && r.id === from);
+      if (i < 0) throw Error(group + ': нет ' + from);
+      if (to === null) copy.splice(i,1);
+      else copy[i].id = to;
       try { solve(copy); } catch (e) { return !(e instanceof Error); }
       return true;
-    });
+    }).map(({from,to}) => to === null ? from : from + '→' + to);
     tests.push({label: [group, mode, ...failed].join(' '), passed: !failed.length});
   }
   return tests;

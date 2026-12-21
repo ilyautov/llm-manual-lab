@@ -72,3 +72,36 @@ test('LoRA count and percent respond to rank and matrix size', () => {
   assert.equal(ui.get('lora-percent').textContent, '6,25%');
   assert.match(ui.get('weight-track').attributes.get('aria-label') ?? '', /6,25 процента/u);
 });
+
+test('Подписи атласа учитывают округление, число закрытых позиций и смысл счётчика LoRA', () => {
+  const ui = page();
+  function tenths(id: string) {
+    return [...ui.get(id).innerHTML.matchAll(/<output>([\d,]+)%<\/output>/gu)]
+      .map(m => Math.round(Number(m[1].replace(',', '.')) * 10));
+  }
+  let rounded = 0;
+  for (let i = 30; i <= 300; i += 5) {
+    ui.change('temperature-range', String(i / 100));
+    const shown = tenths('temperature-bars');
+    assert.deepEqual(shown, softmax([2, 1, 0], i / 100).map(p => Math.round(p * 1000)));
+    if (shown.reduce((a, b) => a + b) !== 1000) rounded++;
+    assert.match(ui.get('temperature-explanation').textContent, /До округления.*100%/u);
+  }
+  assert.equal(rounded, 15);
+  for (let i = 0; i < 3; i++) {
+    ui.change('position-range', String(i));
+    assert.deepEqual(tenths('attention-rows'), attentionRow(i).probabilities.map(p => Math.round(p * 1000)));
+    const caption = ui.get('attention-explanation').textContent;
+    if (i < 2) assert.match(caption, /Вес каждой закрытой позиции равен 0%/u);
+    else assert.match(caption, /все три входные позиции доступны/iu);
+  }
+  assert.match(ui.source, /Число параметров в A и B/u);
+  for (const size of [1024, 4096, 8192]) {
+    ui.change('matrix-size', String(size), 'change');
+    for (let rank = 1; rank <= 128; rank++) {
+      ui.change('rank-range', String(rank));
+      const count = ui.get('lora-count').textContent.replace(/\D/gu, '');
+      assert.equal(Number(count), loraEntries(size, size, rank));
+    }
+  }
+});
