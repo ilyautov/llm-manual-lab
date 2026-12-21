@@ -14,6 +14,17 @@ test('В17–В20. Вариант 42, решение без доступа к к
     'conflict','unknown','missing','format','conflict']);
   assert.deepEqual(result.slice(0,4).map(x=>x.draftCost.kopecks), [120,30120,120,10120]);
   assert.deepEqual(result[1].checkedCost,{kopecks:4120,minutes:5});
+  const shift = result.slice(0, 4);
+  const saved = shift.reduce((n, row) => n + row.draftCost.kopecks - row.checkedCost.kopecks, 0);
+  const withReceipt = inputs.slice(0, 4).filter(({ task }) => task.receipt !== null);
+  assert.deepEqual(withReceipt.map(({ task }) => task.id), ['a', 'c']);
+  assert.equal(saved, 32000);
+  assert.equal(shift.reduce((n, row) => n + row.checkedCost.minutes - row.draftCost.minutes, 0), 10);
+  for (const [checks, fee] of [[shift.length, 8000], [withReceipt.length, 16000]]) {
+    assert.equal(saved - checks * fee, 0);
+    assert.ok(saved - checks * (fee - 1) > 0);
+    assert.ok(saved - checks * (fee + 1) < 0);
+  }
   assert.equal(result[4].parsed,false);
   assert.equal(result[7].parsed,true);
   assert.equal(grade(ref).length,52);

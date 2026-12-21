@@ -2,9 +2,9 @@
 
 <a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Book in Russian (PDF, 225 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r2/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Book in Russian (PDF, 225 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
 
-The [second December 21 lab release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) explains how to calculate the response length limit in Ф28.1 and check the boundary. It includes the М7.11 and Ф28.3 clarifications from the [first release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21). The code and assessment remain compatible with v1.4. The [original v1.4 lab](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/01-LLM.zip) is still available.
+The [third lab release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r3) covers all three volumes. Compare two verification fees in В18 and use the revised scoring rubric on page 60. The [previous release](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) includes the earlier clarifications for Ф28.1, М7.11 and Ф28.3.
 
 The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
 

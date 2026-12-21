@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { executePaidOrdersCall, localOllamaTransport, ordersWithRealModel, tariffWithRealModel,
-  type ChatTransport } from '../src/live-lab.ts';
+  type ChatTransport, type ChatRequest } from '../src/live-lab.ts';
 
 const validCall = { type: 'function' as const,
   function: { name: 'paid_orders', arguments: { date: '2025-03-01', status: 'paid' } } };
@@ -18,7 +18,7 @@ test('runtime validates actual proposed arguments and privileges', () => {
 });
 
 test('tool result reaches the model only after runtime execution', async () => {
-  const requests: unknown[] = [];
+  const requests: ChatRequest[] = [];
   const chat: ChatTransport = async (request) => {
     requests.push(request);
     return requests.length === 1
@@ -29,7 +29,10 @@ test('tool result reaches the model only after runtime execution', async () => {
   assert.equal(result.executed, true);
   assert.equal(result.answerMatchesResult, true);
   assert.equal(requests.length, 2);
-  const last = requests[1] as { messages: { role: string; content: string }[] };
+  type DateParameter = { properties: { date: { description: string } } };
+  const tool = requests[0].tools?.[0] as { function: { parameters: DateParameter } };
+  assert.match(tool.function.parameters.properties.date.description, /payment date.*YYYY-MM-DD/i);
+  const last = requests[1];
   assert.equal(last.messages.at(-1)?.role, 'tool');
   assert.match(last.messages.at(-1)?.content ?? '', /"count":42/u);
 });
@@ -39,6 +42,11 @@ test('no model tool call is not misreported as database execution', async () => 
   const result = await ordersWithRealModel(chat);
   assert.equal(result.executed, false);
   assert.equal(result.proposedCalls, 0);
+  assert.ok(result.reason);
+  const denied = await ordersWithRealModel(async () => ({ message: { tool_calls: [validCall] } }), 'test', 'guest');
+  assert.equal(denied.executed, false);
+  assert.equal(denied.decision?.count, null);
+  assert.ok(denied.decision?.reason);
 });
 
 test('tariff check distinguishes model output from retrieved document', async () => {

@@ -2,9 +2,9 @@
 
 <a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Скачать книгу (PDF, 225 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r2/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Скачать книгу (PDF, 225 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/01-LLM.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
 
-**[Лаборатория от 21 декабря, выпуск 2](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2).** В разборе Ф28.1 показано, как рассчитать предел длины ответа и проверить его на соседних значениях. Сохранены уточнения М7.11 и Ф28.3 из [первого выпуска](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21). Код и задания для защиты совместимы с книгой v1.4. [Первоначальный архив v1.4](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.4/01-LLM.zip) доступен отдельно.
+**[Три лаборатории, выпуск 3](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r3).** В задании В18 сравните два тарифа за сверку. В шаблоне на с. 60 отдельно оценивайте полноту ответа, соблюдение формата и защиту данных. Уточнения Ф28.1, М7.11 и Ф28.3 из [предыдущего выпуска](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.21-r2) сохранены.
 
 **Первое занятие на 15–20 минут.** Откройте «Какую сеть поставить на выдачу?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 

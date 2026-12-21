@@ -119,7 +119,7 @@ const PAID_ORDERS_TOOL = {
     parameters: {
       type: 'object', required: ['date', 'status'], additionalProperties: false,
       properties: {
-        date: { type: 'string', description: 'Date YYYY-MM-DD' },
+        date: { type: 'string', description: 'Payment date in YYYY-MM-DD format' },
         status: { type: 'string', enum: ['paid'] },
       },
     },
