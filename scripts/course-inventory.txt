@@ -13,6 +13,7 @@ llm-manual-lab/README.md
 llm-manual-lab/RELEASE.md
 llm-manual-lab/START.md
 llm-manual-lab/book/Cover.jpg
+llm-manual-lab/book/Foreword.md
 llm-manual-lab/book/Teoriya_LLM_polnyj_manual.pdf
 llm-manual-lab/chapters/00-front-matter.md
 llm-manual-lab/chapters/01-chto-takoe-model.md
@@ -224,6 +225,7 @@ agents-manual-lab/assets/illustrations/agents-cover-preview.jpg
 agents-manual-lab/assets/illustrations/agents-goro-cover.jpg
 agents-manual-lab/book.json
 agents-manual-lab/book/Cover.jpg
+agents-manual-lab/book/Foreword.md
 agents-manual-lab/book/Inzheneria_agentov.pdf
 agents-manual-lab/book/edition.json
 agents-manual-lab/build/build.mjs
