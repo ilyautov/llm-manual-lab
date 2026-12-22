@@ -1,25 +1,25 @@
 # LLM Theory and AI Lab Practice (in Russian)
 
-<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
+<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.7/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Book in Russian (PDF, 226 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.6/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.22-r9/01-LLM.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8)
+**[Book in Russian (PDF, 229 pages)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.7/Teoriya_LLM_polnyj_manual.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.22-r10/01-LLM.zip) · [Foreword in Russian](book/Foreword.md)
 
-[Lab release 9 for volume I](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.22-r9) accompanies edition 8. Check both [order counts](labs/order-facts/README.md) and [receipt verification costs](labs/defence/README.md). Compare both instructions on eight training cases and record the acceptance rule before opening the four controls. See [exercise 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка).
+Read the foreword and the guide, then choose a network for a pickup point on page 1. Write down your prediction before checking the solution on page 2. The first chapter starts on page 6.
 
-The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r8/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
+For the chapter labs and assessment, extract `01-LLM.zip` and open `START.html`. For the joint capstone only, see the [earlier trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8).
 
-For the chapter labs and assessment, extract `01-LLM.zip` and open the `START.html` inside that folder.
+[Lab release 10 for volume I](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.22-r10) accompanies edition 8. Check both [order counts](labs/order-facts/README.md) and [receipt verification costs](labs/defence/README.md). Compare both instructions on eight training cases and record the acceptance rule before opening the four controls. See [exercise 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка).
 
 A Russian-language textbook on how large language models work and what surrounds them in a product: tokenization, attention, pretraining, SFT, RLHF, DPO, RLVR, LoRA, inference, KV cache, RAG, tool calls, prompt injection, evaluation. Comes with a reproducible TypeScript laboratory and an optional live lab on a local Ollama model.
 
 - [Interactive atlas](interactive/index.html) · [Changelog](CHANGELOG.md) · [Report an error](https://github.com/ilyautov/llm-manual-lab/issues/new/choose)
 - The book itself is Russian-only for now; this file explains the repository for international visitors.
 
-## Volume I · Goro edition · 2026.12.21
+## Volume I · Goro edition · 2026.12.22
 
 For ordinary reading open the PDF and full lab together. For independent assessment open [START.md](START.md) in llm-start.zip, save dated predictions, and then open [CODE.md](CODE.md) in llm-code.zip. Engineers save three student.ts files and their own tests. Managers complete the printed sheets 01-Manager.pdf and 02-Manager.pdf without code. Only then open the book and full lab. Copy only the three student.ts files to their corresponding paths for the engineering assessment. Save the first discrepancy and defend your decision on a new case.
 
-The 225-page edition includes a three-part capstone on parcel acceptance. Start with [the original workflow](labs/parcel/README.md), then [compare model builds](labs/generations/README.md) on the same cases. Run `npm run models -- list` before opening the [offline viewer](interactive/models.html). The student exercise `npm run defence` is expected to fail until you implement `assess`. Save both plans before revealing the first key. Finish with [the independent exercise](labs/defence/README.md) and `npm run project -- show 42`. The three levels are reproduction, controlled change and independent design with an oral defence.
+The 229-page edition includes a three-part capstone on parcel acceptance. Start with [the original workflow](labs/parcel/README.md), then [compare model builds](labs/generations/README.md) on the same cases. Run `npm run models -- list` before opening the [offline viewer](interactive/models.html). The student exercise `npm run defence` is expected to fail until you implement `assess`. Save both plans before revealing the first key. Finish with [the independent exercise](labs/defence/README.md) and `npm run project -- show 42`. The three levels are reproduction, controlled change and independent design with an oral defence.
 
 ## The laboratory
 
