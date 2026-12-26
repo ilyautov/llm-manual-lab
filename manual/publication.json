@@ -1,7 +1,9 @@
 {
   "author": "Илья Утов",
-  "label": "Кадры Горо · Редакция 8",
-  "edition": "2026.12.22",
+  "label": "Том I · v1.8",
+  "edition": "2026.12.26",
   "error_contact": "https://t.me/gorilla_under_hood",
-  "license": "Книга и иллюстрации: CC BY-NC 4.0; код: MIT"
+  "license": "Книга и иллюстрации: CC BY-NC 4.0; код: MIT",
+  "lab": "labs-2026.12.26-r11",
+  "pages": 260
 }

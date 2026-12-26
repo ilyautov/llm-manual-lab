@@ -1,24 +1,26 @@
 # Теория LLM и практика AI-лаборатории
 
-<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.7/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
+<a href="https://github.com/ilyautov/llm-manual-lab/releases/download/v1.8/Teoriya_LLM_polnyj_manual.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Теория LLM и практика AI-лаборатории"></a>
 
-**[Скачать книгу (PDF, 229 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.7/Teoriya_LLM_polnyj_manual.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.22-r10/01-LLM.zip) · [Предисловие](book/Foreword.md)
+**[Скачать книгу (PDF, 260 стр.)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.8/Teoriya_LLM_polnyj_manual.pdf)** · [Для телефона (HTML)](https://github.com/ilyautov/llm-manual-lab/releases/download/v1.8/LLM-mobile.html) · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.26-r11/01-LLM.zip) · [От автора](book/Foreword.md)
 
-**Первое занятие на 15–20 минут.** После предисловия «Почему модель так ответила?» и короткого путеводителя выберите сеть для пункта выдачи на с. 1. Запишите свой прогноз до сверки на с. 2. Глава 1 начинается на с. 6.
+**Первое занятие на 15 минут.** Прочитайте [«Что под капотом?»](book/Foreword.md) и выберите сеть для пункта выдачи на с. 1. Запишите решение. На с. 2 проверьте, сколько стоят ошибки каждой сети. В PDF смотрите на номера внизу страниц. Глава 1 начинается на с. 6.
+
+**Седьмая глава.** Как проверить, научилась ли модель чему-нибудь, если после шага обучения она снова выбирает то же слово? На с. 23 сделайте расчёт вручную. На с. 7а измените величину шага и повторите опыт. В мобильной книге это можно сделать без установки программ. Сохраните HTML и откройте его в браузере.
 
 **Лаборатория к главам.** Распакуйте `01-LLM.zip` целиком и откройте `START.html`. Для общей выпускной работы трёх томов понадобятся материалы [предыдущего комплекта трилогии](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8).
 
-**[Лаборатория тома I, выпуск 10](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.22-r10).** Проверьте [отчёт о заказах](labs/order-facts/README.md) и [расходы при сверке с квитанцией](labs/defence/README.md). В [задании 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка) сравните инструкции на восьми учебных случаях и зафиксируйте критерий допуска до открытия четырёх контрольных.
+**[Лаборатория тома I, выпуск 11](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.26-r11).** Проверьте [отчёт о заказах](labs/order-facts/README.md) и [расходы при сверке с квитанцией](labs/defence/README.md). В [задании 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка) сравните инструкции на восьми учебных случаях и зафиксируйте критерий допуска до открытия четырёх контрольных.
 
-**Серия «LLM на практике» · Книга 1 · Кадры Горо · 2026.12.22 · 229 страниц с обложкой**
+**Серия «LLM на практике» · Книга 1 · v1.8 · 2026.12.26 · 260 страниц с обложкой**
 
 Сеть дала 12 верных ответов из 12. Почему потери на проверке за следующие четыре шага уменьшились почти в десять раз? На с. 107 вы увидите, что изменилось в прогнозах. На с. 145 придумаете правило, которое получит тот же балл и провалится на других вопросах.
 
-[![Тесты](https://img.shields.io/badge/тесты-119-2ea44f?style=flat-square)](https://github.com/ilyautov/llm-manual-lab/actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.22-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-119-2ea44f?style=flat-square)](https://github.com/ilyautov/llm-manual-lab/actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.26-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 ## Как пользоваться книгой
 
-**Для чтения** возьмите PDF и `llm-manual-lab.zip` одной редакции. Выберите маршрут на странице «Как читать эту книгу» перед первым занятием. На с. 19 можно сверить расчёты с матрицей.
+**Для чтения** скачайте PDF или HTML и архив `01-LLM.zip`. Для повторения опытов распакуйте вложенный архив `llm-manual-lab.zip`. Выберите маршрут на странице «Как читать эту книгу» перед первым занятием. На с. 19 можно сверить расчёты с матрицей.
 
 **Для самостоятельной защиты** отложите книгу и полный архив. Если вы уже читали разбор, попросите проверяющего подготовить другой вариант. Открывайте архивы по очереди и распаковывайте каждый в отдельную папку.
 
@@ -50,7 +52,7 @@
 
 [Интерактивный атлас](interactive/index.html) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](https://github.com/ilyautov/llm-manual-lab/issues/new/choose)
 
-Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Кадры Горо · 2026.12.22
+Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · v1.8 · 2026.12.26
 
 ---
 
@@ -139,7 +141,7 @@ npm run live:evaluate -- ab tune
 
 ## Сборка PDF
 
-Читательский PDF в `book/` проходит отдельную художественную вёрстку. Рабочая сборка из исходников попадает в `manual/out/`.
+Готовые PDF, мобильный HTML и архив лаборатории лежат в [book/](book/). Для ссылки на текст и номера страниц используйте эти файлы. В `manual/out/` собирается рабочая основа до литературной вычитки и отдельной вёрстки.
 
 Исходники книги и скрипты сборки лежат в [manual/](manual/README.md), шрифты входят в репозиторий. Как выпускается релиз: [RELEASE.md](RELEASE.md). Прежнее подробное описание лаборатории: [docs/lab.md](docs/lab.md).
 

@@ -12,8 +12,10 @@ llm-manual-lab/README.en.md
 llm-manual-lab/README.md
 llm-manual-lab/RELEASE.md
 llm-manual-lab/START.md
+llm-manual-lab/book/01-LLM.zip
 llm-manual-lab/book/Cover.jpg
 llm-manual-lab/book/Foreword.md
+llm-manual-lab/book/LLM-mobile.html
 llm-manual-lab/book/Teoriya_LLM_polnyj_manual.pdf
 llm-manual-lab/chapters/00-front-matter.md
 llm-manual-lab/chapters/01-chto-takoe-model.md
