@@ -6,7 +6,11 @@
 
 Read the foreword and the guide, then choose a network for a pickup point on page 1. Write down your prediction before checking the solution on page 2. The first chapter starts on page 6. Use the printed page numbers in the PDF. To try the learning-rate experiment offline, save the HTML file and open chapter 7 in a browser.
 
-For the chapter labs and assessment, extract `01-LLM.zip` and open `START.html`. For the joint capstone only, see the [earlier trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8).
+For the chapter labs and assessment, extract `01-LLM.zip` and open `START.html`.
+
+**[Download the complete trilogy · LLM-Goro.zip](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.26-r9/LLM-Goro.zip)** · [Contents and checksums](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.26-r9)
+
+Extract the archive and open `START.html`. Choose a PDF or mobile edition, try a first lesson or open the lab for any volume. The bundle includes the workbook, shift log and joint capstone. All three books are in Russian.
 
 [Lab release 11 for volume I](https://github.com/ilyautov/llm-manual-lab/releases/tag/labs-2026.12.26-r11) accompanies v1.8. Check both [order counts](labs/order-facts/README.md) and [receipt verification costs](labs/defence/README.md). Compare both instructions on eight training cases and record the acceptance rule before opening the four controls. See [exercise 7](docs/exercises.md#7-две-инструкции-и-отложенная-проверка).
 
